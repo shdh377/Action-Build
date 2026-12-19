@@ -769,7 +769,7 @@ jobs:
           if [[ -n "$KCOUNT" ]]; then KSU_VERSION=$((VBASE + KCOUNT + VOFF)); else KSU_VERSION=$((VBASE + VOFF)); fi
           sed -i -E "s|^KSU_VERSION[[:space:]]*:=.*|KSU_VERSION := $KSU_VERSION|" kernel/Makefile
           grep -q '^KSU_VERSION[[:space:]]*:=' kernel/Makefile || sed -i "/^KSU_VERSION_FULL[[:space:]]*:=/i KSU_VERSION := $KSU_VERSION" kernel/Makefile
-' "$MK_KBUILD" | grep -E '^VERSION_OFFSET[[:space:]]*:=' | grep -oE '[0-9]+$' | head -n1 || true); VBASE=${VBASE:-30000}; VOFF=${VOFF:-996}; KCOUNT=$(git rev-list --count "$KSU_MANAGER_BRANCH" 2>/dev/null || git rev-list --count "origin/$KSU_MANAGER_BRANCH" 2>/dev/null || true); if [[ -n "$KCOUNT" ]]; then KSU_VERSION=$((VBASE + KCOUNT + VOFF)); else KSU_VERSION=$((VBASE + VOFF)); fi; sed -i -E "s|^KSU_VERSION[[:space:]]*:=.*|KSU_VERSION := $KSU_VERSION|" kernel/Makefile; grep -q '^KSU_VERSION[[:space:]]*:=' kernel/Makefile || sed -i "/^KSU_VERSION_FULL[[:space:]]*:=/i KSU_VERSION := $KSU_VERSION" kernel/Makefile
+          :
           echo "KSUVER=$KSU_VERSION" >> $GITHUB_ENV
 
           echo "::group::最终 version.mk 中版本信息及部分调试结果预览"
